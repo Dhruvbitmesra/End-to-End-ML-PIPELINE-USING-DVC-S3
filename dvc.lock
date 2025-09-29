@@ -1,0 +1,84 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 11d61bc51d30a86fef3088dc3f4ebcab
+      size: 2987
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 4f8ed12448f912122e61579897c4099f.dir
+      size: 484846
+      nfiles: 2
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 4f8ed12448f912122e61579897c4099f.dir
+      size: 484846
+      nfiles: 2
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: ae0059b79590609927f72e3c373f1865
+      size: 3973
+    outs:
+    - path: data/interim
+      hash: md5
+      md5: b4f97c417a52c607b4a413bdef8e0da1.dir
+      size: 260499
+      nfiles: 2
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/interim
+      hash: md5
+      md5: b4f97c417a52c607b4a413bdef8e0da1.dir
+      size: 260499
+      nfiles: 2
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 525eef879de19cd2cb9ac2f188fe167d
+      size: 3203
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 8055a0ba6e072d7f85c11cbd4e6591f1.dir
+      size: 1180748
+      nfiles: 2
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 8055a0ba6e072d7f85c11cbd4e6591f1.dir
+      size: 1180748
+      nfiles: 2
+    - path: src/model_building.py
+      hash: md5
+      md5: bbc1f8a9a03e244e3067f358201d0b0c
+      size: 3833
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: f39fce3c12aec99b62477421136b7531
+      size: 970135
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: models/model.pkl
+      hash: md5
+      md5: f39fce3c12aec99b62477421136b7531
+      size: 970135
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 18ff3cc624deb01190157b6e09a2ef9c
+      size: 3631
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: c92fb047cdadbbc0aefcfede4b916c62
+      size: 133
