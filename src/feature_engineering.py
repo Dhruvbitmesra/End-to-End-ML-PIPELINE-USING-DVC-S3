@@ -3,7 +3,7 @@ import os
 from sklearn.feature_extraction.text import TfidfVectorizer
 import logging
 
-# Ensure the "logs" directory exists
+# Ensure the "logs" directory exist
 log_dir = 'logs'
 os.makedirs(log_dir, exist_ok=True)
 
